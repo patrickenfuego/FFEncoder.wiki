@@ -55,3 +55,26 @@ You can pass additional arguments not provided by the script to both ffmpeg and 
 #Pass additional arguments to the x265 encoder using a hashtable of values
 .\FFEncoder.ps1 $InputPath -CRF 18 -x265Extra @{ 'max-merge' = 1; 'max-tu-size' = 16 } -o $OutputPath
 ```
+
+---
+
+## Hard Coded Parameters
+
+Video encoding is a subjective process, and I have my own personal preferences. The following parameters are hardcoded:
+
+- `no-sao` - I really hate the way sao looks, so it's disabled along with `selective-sao`. There's a reason it's earned the moniker "smooth all objects", and it makes everything look too waxy in my opinion
+- `rc-lookahead=48` - I have found 48 (2 \* 24 fps) to be a number with good gains and no diminishing returns. This is recommended by many at the [doom9 forums](https://forum.doom9.org/showthread.php?t=175993)
+- `keyint=192` - This is personal preference. I like to spend a few extra bits to insert more I-frames into a GOP, which helps with random seeking throughout the video. The bitrate increase is trivial
+- `no-open-gop` - The UHD BD specification recommends that closed GOPs be used. in general, closed GOPs are preferred for streaming content. x264 uses closed GOPs by default
+
+### Exclusive to SDR Content 1080p and Below
+
+- `merange=44` - The default value of 57 is a bit much for 1080p content, and it slows the encode with no noticeable gain
+
+### Overriding Parameters
+
+If you dislike my choices, they can be overridden using the `-x265Extra` parameter:
+
+```PowerShell
+.\FFEncoder.ps1 $InputPath -CRF 18 -x265Extra @{ 'sao' = 1; 'rc-lookahead' = 20 } -o $OutputPath
+```
