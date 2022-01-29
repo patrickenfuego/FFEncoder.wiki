@@ -27,6 +27,8 @@ The script currently supports three resolutions to which you can scale between: 
 | `scale` (ffmpeg default) | fast_bilinear, bilinear, bicubic, neighbor, area, bicublin, gauss, sinc, lanczos, spline |
 | `zscale`                 | point, bilinear, bicubic, spline16, spline36, lanczos                                    |
 
+Scaling parameters support tab expansion if you want to view potential options in the CLI. If you attempt to use a filter that is incompatible with the chosen library, FFEncoder will prompt you to re-select a new filter (unless `ExitOnError` is used).
+
 ### Example
 
 ```PowerShell
