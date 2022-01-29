@@ -48,7 +48,7 @@ You can pass additional arguments not provided by the script to both ffmpeg and 
 ```PowerShell
 #Pass additional arguments to ffmpeg using an array with a hashtable and a single value
 PS > .\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-t' = 20; '-stats_period' = 5 }, '-shortest' `
-                -o $OutputPath
+                     -o $OutputPath
 ```
 
 #### Overriding Crop Arguments
@@ -56,7 +56,7 @@ PS > .\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-t' = 20; '-stats_perio
 If you don't want the script to automatically crop the encode for you (for example, if there are dirty lines the function isn't detecting), you can pass custom crop values using `-FFMpegExtra`:
 
 ```PowerShell
-PS > .\FFEncoder.ps1 $InputPath -CRF 18 - @{ '-vf' = 'crop=w=1920:h=792' } -o $OutputPath
+PS > .\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-vf' = 'crop=w=1920:h=792' } -o $OutputPath
 ```
 
 ### x265Extra
