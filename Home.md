@@ -3,3 +3,4 @@ Welcome to the FFEncoder wiki! Here you can find additional information on how t
 ### Table of Contents
 
 - [Video Options](https://github.com/patrickenfuego/FFEncoder/wiki/Video-Options)
+- [Audio Options](https://github.com/patrickenfuego/FFEncoder/wiki/Audio-Options)
