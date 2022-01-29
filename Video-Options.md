@@ -41,24 +41,35 @@ PS > .\FFEncoder.ps1 input.mkv -CRF 17 -Scale zscale -ScaleFilter spline36 -Reso
 
 You can pass additional arguments not provided by the script to both ffmpeg and x265 using the `-FFMpegExtra` and `-x265Extra` parameters, respectively.
 
+### FFMpegExtra
+
 `FFMpegExtra` accepts a generic array that can receive single and multi-valued arguments. For options that receive no argument, i.e. `stats/nostats`, pass it as a single element; otherwise, use a hashtable. For example:
 
 ```PowerShell
 #Pass additional arguments to ffmpeg using an array with a hashtable and a single value
-.\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-t' = 20; '-stats_period' = 5 }, '-shortest' `
+PS > .\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-t' = 20; '-stats_period' = 5 }, '-shortest' `
                 -o $OutputPath
 ```
+
+#### Overriding Crop Arguments
+
+If you don't want the script to automatically crop the encode for you (for example, if there are dirty lines the function isn't detecting), you can pass custom crop values using `-FFMpegExtra`:
+
+```PowerShell
+PS > .\FFEncoder.ps1 $InputPath -CRF 18 - @{ '-vf' = 'crop=w=1920:h=792' } -o $OutputPath
+```
+
+### x265Extra
 
 `x265Extra` accepts a hashtable of values as input, in the form of `<key = value>`. For example:
 
 ```PowerShell
-#Pass additional arguments to the x265 encoder using a hashtable of values
-.\FFEncoder.ps1 $InputPath -CRF 18 -x265Extra @{ 'max-merge' = 1; 'max-tu-size' = 16 } -o $OutputPath
+PS > .\FFEncoder.ps1 $InputPath -CRF 18 -x265Extra @{ 'max-merge' = 1; 'max-tu-size' = 16 } -o $OutputPath
 ```
 
 ---
 
-## Hard Coded Parameters
+## Hard-Coded Parameters
 
 Video encoding is a subjective process, and I have my own personal preferences. The following parameters are hardcoded:
 
@@ -76,5 +87,5 @@ Video encoding is a subjective process, and I have my own personal preferences. 
 If you dislike my choices, they can be overridden using the `-x265Extra` parameter:
 
 ```PowerShell
-.\FFEncoder.ps1 $InputPath -CRF 18 -x265Extra @{ 'sao' = 1; 'rc-lookahead' = 20 } -o $OutputPath
+PS > .\FFEncoder.ps1 $InputPath -CRF 18 -x265Extra @{ 'sao' = 1; 'rc-lookahead' = 20 } -o $OutputPath
 ```
