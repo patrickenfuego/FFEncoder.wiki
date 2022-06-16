@@ -50,6 +50,8 @@ With FFEncoder, you can downmix either of the two output streams to stereo using
 
 When using any combination of `copy`/`c`/`copyall`/`ca` and `-Stereo`/`-Stereo2`, the script will multiplex the primary audio stream out of the container and encode it separately; this is because ffmpeg cannot stream copy and filter at the same time. See [here](https://stackoverflow.com/questions/53518589/how-to-use-filtering-and-stream-copy-together-with-ffmpeg) for a nice explanation. Once the primary encode finishes, the external audio file (now converted to stereo) is multiplexed back into the primary container with the other streams selected.
 
+---
+
 ## Using the DEE Encoding Options
 
 > **DISCLAIMER:** The script <u>does not</u> provide a copy of the DEE encoder, only the compiled wrapper program. I do not claim to own a copy myself - I've simply added support for those who might have it.
