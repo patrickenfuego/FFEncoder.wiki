@@ -64,8 +64,6 @@ I made a few changes to the XML templates used in `deew` based on recommendation
 
 To encode audio with DEE, use the following arguments for either the `Audio` or `Audio2` parameters:
 
-> **NOTE:** If you do not choose a supported bitrate, audio encoding will fail without any error message as it's encoded as a separate process.
-
 | Codec                                     | Argument              | Supported Bitrates                                                                                                                                                                       |
 | ----------------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Dolby Digital Plus (E-AC3) 7.1            | `dee_ddp`, `dee_eac3` | 384, 448, 576, 640, 704, 768, 832, 896, 960, 1008, 1024, 1280, 1536, 1664                                                                                                                |
@@ -75,7 +73,7 @@ To encode audio with DEE, use the following arguments for either the `Audio` or 
 | Dolby Digital (AC3) 2.0 LtRt / 1.0 Mono       | `dee_ac3`, `dee_dd`   | 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 576, 640                                                                                                                           |
 | TrueHD                                    | `dee_thd`             | Variable                                                                                                                                                                                 |
 
-When a DEE option is selected, the audio is encoded in a separate process to improve speed - when both encodes are completed, the script multiplexes the audio back into the primary container for you. If the video encode finishes before the DEE audio, you must add it in yourself manually.
+When a DEE option is selected, the audio is encoded in a separate process to improve speed - when both encodes are completed, the script multiplexes the audio back into the primary container for you. If the video encode finishes before the DEE audio, you must add it in yourself manually. Note that if you do not choose a supported bitrate, audio encoding **will fail without any console error message** as it's encoded as a separate process.
 
 
 
