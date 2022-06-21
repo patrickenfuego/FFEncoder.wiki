@@ -2,11 +2,14 @@
 
 Using the parameter `-GenerateMKVTagFile` (or its alias, `-CreateTagFile`) you can automatically pull, process, and mux custom XML tag files into your encoded output file. This only works for files in the Matroska format (duh), but it's a cool way to add interesting metadata to your container (it's also useful for media agents like Plex and Emby). The metadata is pulled from the TMDB API and requires a valid TMDB API key to work (it's free, you just need to [sign up](https://developers.themoviedb.org/3/getting-started/introduction)). Currently, there is very little support for TV shows (sorry).
 
-The script called from the parameter will automatically attempt to detect the film's title and year based on the input path (if that data is present) using regular expressions, so giving your encode a clean output title is recommended. Sometimes, the wrong data is pulled and you will need to specify a title and year via parameters; this is especially true for films with multiple releases (Like Dune, for example) and foreign films.
+The script called from the parameter will automatically attempt to detect the film's title and year based on the output file path (if that info is included) using regular expressions, so giving your encode a clean output title is recommended. Sometimes, the wrong data is pulled and you will need to specify a title and year via parameters; this is especially true for films with multiple releases (Like Dune, for example) and foreign films.
 
-## Software Requirements
+## Requirements
 
-The `MKVToolnix` suite, which can be downloaded [here](https://mkvtoolnix.download/downloads.html) or from pretty much any package manager in existence. Specifically, the command line tools `mkvmerge` and `mkvpropedit` are used. 
+- The `MKVToolnix` suite, which can be downloaded [here](https://mkvtoolnix.download/downloads.html) or from pretty much any package manager in existence. Specifically:
+  - `mkvmerge`
+  - `mkvpropedit`
+- A valid TMDB API key
 
 ## Parameter Options
 
