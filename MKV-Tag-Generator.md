@@ -33,7 +33,7 @@ PS > ./FFEncoder.ps1 ~/Movies/Ex_Machina_remux.mkv -CRF 18 `
 >>     -o '/Users/patrickenfuego/Movies/Ex Machina 2014.mkv'
 ```
 
-Notice the use of a clean title and year in the output file - this is recommended but not required.
+Notice the use of a clean title and year in the output filename - this is recommended but not required.
 
 ## Customization
 
