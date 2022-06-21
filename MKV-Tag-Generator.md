@@ -28,7 +28,7 @@ The parameter accepts a hashtable argument which is then splatted to the script 
 Only the `-APIKey` parameter is required as the other mandatory parameter `-Path` is already covered (unless you run the script on its own), but you can include them all if you want. Example:
 
 ```PowerShell
-PS > .\FFEncoder.ps1 ~/Movies/Ex_Machina_remux.mkv -CRF 18 `
+PS > ./FFEncoder.ps1 ~/Movies/Ex_Machina_remux.mkv -CRF 18 `
 >>     -GenerateMKVTagFile @{APIKey='9862555x293fab2551aaffej22n93bb1';SkipProperties=@('Writers','Directors'); NoMux=$true} `
 >>     -o '/Users/patrickenfuego/Movies/Ex Machina 2014.mkv'
 ```
