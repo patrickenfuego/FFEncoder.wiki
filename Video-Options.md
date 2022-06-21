@@ -1,6 +1,6 @@
 ## Two Pass Encoding Options
 
-FFEncoder supports three options for tuning the **first pass** of a two pass encode. This setting is only available in x265, as x264 already performs certain optimizations during the first pass unless the `slow-firstpass` parameter is used:
+FFEncoder supports three options for tuning the **first pass** of a two pass encode. **This setting is only available with x265**, as x264 already performs certain optimizations during the first pass unless the `slow-firstpass` parameter is used:
 
 | Arguments     | Affected Parameters                                                                                                                    | Description                                                                                               |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -12,27 +12,28 @@ FFEncoder supports three options for tuning the **first pass** of a two pass enc
 
 ## Rescaling Videos
 
-> **NOTE**: Dithering is currently not supported with scaling, as all of the code is written to use the `Main 10` profile; however, I do plan on adding it in a future release
+> **NOTE**: Dithering is currently not supported with scaling, as most of the code is written to use the `Main 10` profile; however, I do plan on adding it very soon.
 
-You can rescale (upscale/downscale) a video with FFEncoder using the three scaling-related parameters:
+You can rescale (upscale/downscale) a video with FFEncoder using the two scaling-related parameters:
 
-- `-Scale` (**required for rescaling**)
-- `-ScaleFilter`
+- `-Scale`
 - `-Resolution`
 
-The script currently supports three resolutions to which you can scale between: **2160p**, **1080p**, and **720p**. Rescaling retains SAR (source aspect ratio) and will use the input cropping width to determine the aspect ratio (it will also work with overridden crop values passed via `-FFMpegExtra`). The available options for `-ScaleFilter` depend on the scaling library used:
+The script currently supports three resolutions to which you can scale between: **2160p**, **1080p**, and **720p**. Rescaling retains SAR (source aspect ratio) and will use the input cropping width to determine the aspect ratio (it will also work with overridden crop values passed via `-FFMpegExtra` - see below). The available options for `-Scale` depend on the scaling library used:
 
 | Library                  | Available Options                                                                        |
 | ------------------------ | ---------------------------------------------------------------------------------------- |
 | `scale` (ffmpeg default) | fast_bilinear, bilinear, bicubic, neighbor, area, bicublin, gauss, sinc, lanczos, spline |
 | `zscale`                 | point, bilinear, bicubic, spline16, spline36, lanczos                                    |
 
-Scaling parameters support tab expansion if you want to view potential options in the CLI. If you attempt to use a filter that is incompatible with the chosen library, FFEncoder will prompt you to re-select a new filter (unless `ExitOnError` is used).
+If you choose an option common to both libraries, FFEncoder will automatically use `zscale` if available as it is the superior option, although this requires that the `--enable-libzimg` flag be present during ffmpeg compilation.
+
+Scaling parameters support tab expansion if you want to view potential options in the CLI. FFEncoder will implicitly check that you have selected a scaling option available in your ffmpeg compilation, and if not, it will prompt you to re-select a new option with a timed input prompt; if you don't enter a valid argument within the timeout period, the script will warn you but continue without scaling.
 
 ### Example
 
 ```PowerShell
-PS > .\FFEncoder.ps1 input.mkv -CRF 17 -Scale zscale -ScaleFilter spline36 -Resolution 1080p -o out.mkv
+PS > .\FFEncoder.ps1 input.mkv -CRF 17 -Scale spline36 -Resolution 1080p -o out.mkv
 ```
 
 ---
@@ -50,7 +51,7 @@ You can pass additional arguments not provided by the script to both ffmpeg and 
 ```PowerShell
 #Pass additional arguments to ffmpeg using an array with a hashtable and a single value
 PS > .\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-t' = 20; '-stats_period' = 5 }, '-shortest' `
-                     -o $OutputPath
+>>     -o $OutputPath
 ```
 
 #### Overriding Crop Arguments
@@ -84,5 +85,5 @@ Video encoding is a subjective process, and I have my own personal preferences. 
 If you dislike my choices, they can be overridden using the `-EncoderExtra` parameter:
 
 ```PowerShell
-PS > .\FFEncoder.ps1 $InputPath -CRF 18 -EncoderExtra @{ 'sao' = 1 } -o $OutputPath
+PS > .\FFEncoder.ps1 $InputPath -CRF 18 -EncoderExtra @{ sao = 1 } -o $OutputPath
 ```
