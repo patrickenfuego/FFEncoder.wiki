@@ -10,7 +10,7 @@ The `MKVToolnix` suite, which can be downloaded [here](https://mkvtoolnix.downlo
 
 ## Parameter Options
 
-The parameter accepts a hashtable argument which is then splatted to the script `MatroskaTagGenerator.ps1` in the `scripts` top-level directory. The script can accept the following parameters either contained within the hashtable or run as a standalone script:
+The parameter accepts a hashtable argument which is then splatted to the script `MatroskaTagGenerator.ps1` in the `scripts` top-level directory. The script can accept the following parameters, either contained within the hashtable or run as a standalone script:
 
 | **Parameter**  | **Mandatory** | **Description**                                                                               |
 | -------------- | ------------- | --------------------------------------------------------------------------------------------- |
@@ -29,15 +29,17 @@ Only the `-APIKey` parameter is required as the other mandatory parameter `-Path
 
 ```PowerShell
 PS > ./FFEncoder.ps1 ~/Movies/Ex_Machina_remux.mkv -CRF 18 `
->>     -GenerateMKVTagFile @{APIKey='9862555x293fab2551aaffej22n93bb1';SkipProperties=@('Writers','Directors'); NoMux=$true} `
->>     -o '/Users/patrickenfuego/Movies/Ex Machina 2014.mkv'
+>>    -GenerateMKVTagFile @{APIKey='9862555x293fab2551aaffej22n93bb1'; SkipProperties=@('Writers','Directors'); NoMux=$true} `
+>>    -o '/Users/patrickenfuego/Movies/Ex Machina 2014.mkv'
 ```
 
 Notice the use of a clean title and year in the output filename - this is recommended but not required.
 
 ## Customization
 
-You can set your own defaults for most of the parameters, depending on how you want to use it. You can also make `APIKey` non-mandatory and give it a default value so you don't have to pass it each time (this is what I do). To do this change lines 88-90:
+> **NOTE**: The make changes, edit the script located at `FFEncoder/scripts/MatroskaTagGenerator.ps1` in the project directory structure
+
+You can set your own defaults for most of the parameters, depending on how you want to use it. You can also make `APIKey` non-mandatory and give it a default value so you don't have to pass it each time you run FFEncoder (this is what I do). To do this, change lines 88-90:
 
 ```PowerShell
 # Change this
@@ -50,9 +52,27 @@ You can set your own defaults for most of the parameters, depending on how you w
 [Alias('Key')]
 [string]$APIKey = '9862555x293fab2551aaffej22n93bb1', # Whatever your API key is
 ```
+By default, the script pulls the following metadata:
+
+- TMDB ID
+- IMDb ID
+- Writers
+- Directors
+- Cast
+
+If you want to exclude any of them, set a default value for `-SkipProperties` on lines 103-106:
+
+```PowerShell
+[Parameter(Mandatory = $false)]
+[Alias('Skip')]
+[ValidateSet('Writers', 'Directors', 'Cast', 'IMDbID', 'TMDbID')]
+[string[]]$SkipProperties = @('Writers', 'Directors', 'Cast'), # Edit the strings inside @() to exclude whatever properties you don't want
+```
+
+Similarly, if you want to *include* specific metadata properties each time the script is called, set the `-Properties` parameter on line 101 in the same fashion. Note that the script doesn't check your input, so you must request valid metadata fields for this to work.
 
 For more info:
 
 ```PowerShell
-PS> Get-Help .\scripts\MatroskaTagGenerator.ps1 -Full
+PS > Get-Help .\scripts\MatroskaTagGenerator.ps1 -Full
 ```
