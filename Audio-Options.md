@@ -60,6 +60,16 @@ When using any combination of `copy`/`c`/`copyall`/`ca` and `-Stereo`/`-Stereo2`
 
 The DEE Encoder (AKA Dolby Encoding Engine) is an proprietary command-line tool for encoding Dolby audio streams. FFEncoder supports audio encoding with DEE and uses a custom-compiled version of [deew](https://github.com/pcroland/deew) to parse the parameters passed to the script; while the script is written in Python, you do not need Python installed to use the compiled wrapper.
 
+### Requirements
+
+To use DEE, the following 3 things must be available via PATH:
+
+- ffmpeg
+- ffprobe
+- dee
+
+### Usage
+
 I made a few changes to the XML templates used in `deew` based on recommendations from audio engineers. Otherwise, all credit goes to pcroland for writing the code (although I've contributed a bit to the repo).
 
 To encode audio with DEE, use the following arguments for either the `Audio` or `Audio2` parameters:
