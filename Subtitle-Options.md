@@ -21,7 +21,7 @@ You can also specify a language to copy, and FFEncoder will search the input for
 | Chinese    | `chi` / `zho`  |
 | Czech      | `cze`          |
 | Danish     | `dan`          |
-| Dutch      | `dut`          |
+| Dutch      | `dut` / `nld`  |
 | English    | `eng`          |
 | Estonian   | `est`          |
 | Finnish    | `fin`          |
