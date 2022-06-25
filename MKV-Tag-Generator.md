@@ -2,7 +2,7 @@
 
 Using the parameter `-GenerateMKVTagFile` (or its alias, `-CreateTagFile`) you can automatically pull, process, and mux custom XML tag files into your encoded output file. This only works for files in the Matroska format (duh), but it's a cool way to add interesting metadata to your container (it's also useful for media agents like Plex and Emby). The metadata is pulled from the TMDB API and requires a valid TMDB API key to work (it's free, you just need to [sign up](https://developers.themoviedb.org/3/getting-started/introduction)); also, this product is not endorsed by TMDB (had to say that). Currently, there is very little support for TV shows (sorry).
 
-The script will automatically attempt to detect the film's title and year based on the output file path (if that info is included) using regular expressions, so giving your encode a clean output title is recommended. Sometimes, the wrong data is pulled and you will need to specify a title and year via parameters; this is sometimes true for films with multiple releases of the same name (Like [Dune](https://www.imdb.com/find?q=dune&ref_=nv_sr_sm), for example) and foreign films.
+The script will automatically attempt to detect the film's title and year based on the output file path (if that info is included) using regular expressions, so giving your encode an output title that includes this information is recommended. Sometimes, the wrong data is pulled and you will need to specify a title and year via parameters; this is sometimes true for films with multiple releases of the same name (Like [Dune](https://www.imdb.com/find?q=dune&ref_=nv_sr_sm), for example) and foreign films.
 
 ## Requirements
 
@@ -33,10 +33,10 @@ Only the `-APIKey` parameter is required as the other mandatory parameter `-Path
 ```PowerShell
 PS > ./FFEncoder.ps1 ~/Movies/Ex_Machina_remux.mkv -CRF 18 `
 >>    -GenerateMKVTagFile @{APIKey='9862555x293fab2551aaffej22n93bb1'; SkipProperties=@('Writers','Directors'); NoMux=$true} `
->>    -o '/Users/patrickenfuego/Movies/Ex Machina 2014.mkv'
+>>    -o '/Users/patrickenfuego/Movies/Ex.Machina_2014.mkv'
 ```
 
-Notice the use of a clean title and year in the output filename - this is recommended if you want an accurate match on the first run.
+Notice the use of title and year in the output filename - this is recommended if you want an accurate match on the first run. Separator characters like `_` and `.` shouldn't affect the parsing.
 
 ## Customization
 
