@@ -9,7 +9,10 @@ The different parameter options are:
 - `default` / `d` - Copies the default (primary) subtitle stream from the input file
 - `all` / `a` - Copies all subtitle streams from the input file
 - `none` / `n` - Excludes subtitles from the output entirely
-- **Language** - You can also specify a language to copy, and FFEncoder will search the input for all subtitles matching that language. If the specified language isn't found, no subtitles will be copied. The following languages are supported using the corresponding ISO 639-2 code on the right:
+
+### By Language
+
+You can also specify a language to copy, and FFEncoder will search the input for all subtitles matching that language. If the specified language isn't found, no subtitles will be copied. The following languages are supported using the corresponding ISO 639-2 code on the right:
 
 | Language   | ISO 639-2 Code |
 | ---------- | -------------- |
@@ -39,9 +42,9 @@ The different parameter options are:
 | Turkish    | `tur`          |
 | Vietnamese | `vie`          |
 
-## Language Negation
+### Language Negation
 
-Additionally, you can use the `!` character with the language codes above to copy everything *but* that language. For example:
+Additionally, you can use the `!` character with a language code to copy everything *but* that language. For example:
 
 ```PowerShell
 # Copy all subtitles except English
