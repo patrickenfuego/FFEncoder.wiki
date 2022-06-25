@@ -7,21 +7,38 @@ The different parameter options are:
 - `none` / `n` - Excludes subtitles from the output entirely
 - **Language** - You can also specify a language to copy, and FFEncoder will search the input for all subtitles matching that language. If the specified language isn't found, no subtitles will be copied. The following languages are supported using the corresponding ISO 639-2 code on the right:
 
-  | Language  | Code  |
-  | --------- | ----- |
-  | Chinese   | `chi` |
-  | Czech     | `cze` |
-  | Danish    | `dan` |
-  | Dutch     | `dut` |
-  | English   | `eng` |
-  | Finnish   | `fin` |
-  | French    | `fre` |
-  | German    | `ger` |
-  | Greek     | `gre` |
-  | Korean    | `kor` |
-  | Norwegian | `nor` |
-  | Polish    | `pol` |
-  | Romanian  | `rum` |
-  | Russian   | `rus` |
-  | Spanish   | `spa` |
-  | Swedish   | `swe` |
+| Language   | ISO 639-2 Code |
+| ---------- | -------------- |
+| Arabic     | `ara`          |
+| Bulgarian  | `bul`          |
+| Chinese    | `chi` / `zho`  |
+| Czech      | `cze`          |
+| Danish     | `dan`          |
+| Dutch      | `dut`          |
+| English    | `eng`          |
+| Estonian   | `est`          |
+| Finnish    | `fin`          |
+| French     | `fre`          |
+| German     | `ger`          |
+| Greek      | `gre` / `ell`  |
+| Hebrew     | `heb`          |
+| Hindi      | `hin`          |
+| Indonesian | `ind`          |
+| Korean     | `kor`          |
+| Polish     | `pol`          |
+| Portuguese | `por`          |
+| Romanian   | `rum`          |
+| Russian    | `rus`          |
+| Slovenian  | `slv`          |
+| Spanish    | `spa`          |
+| Swedish    | `swe`          |
+| Turkish    | `tur`          |
+| Vietnamese | `vie`          |
+
+Additionally, you can use the `!` character with the language codes above to copy everything *but* that language. For example:
+
+```PowerShell
+# Copy all subtitles except English
+PS > .\FFEncoder.ps1 in.mkv -CRF 17 -Subtitles !eng -o out.mkv
+```
+
