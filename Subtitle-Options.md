@@ -7,7 +7,7 @@ FFEncoder can copy subtitle streams from the input file to the output file using
 The different parameter options are:
 
 - `default` / `d` - Copies the default (primary) subtitle stream from the input file
-- `all` / `a` - Copies all subtitle streams from the input file
+- `all` / `a` / `copyall` / `ca` - Copies all subtitle streams from the input file
 - `none` / `n` - Excludes subtitles from the output entirely
 
 ### By Language
@@ -48,6 +48,6 @@ Additionally, you can use the `!` character with a language code to copy everyth
 
 ```PowerShell
 # Copy all subtitles except English
-PS > .\FFEncoder.ps1 'in.mkv' -CRF 17 -Subtitles !eng -o 'out.mkv'
+PS > .\FFEncoder.ps1 'in.mkv' -CRF 17 -Subtitles '!eng' -o 'out.mkv'
 ```
 
