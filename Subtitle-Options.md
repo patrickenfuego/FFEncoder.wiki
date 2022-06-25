@@ -1,4 +1,8 @@
+## Introduction
+
 FFEncoder can copy subtitle streams from the input file to the output file using the `-Subtitles` / `s` parameter. I have not added subtitle transcoding because, frankly, ffmpeg is not the best option for this. If you need to convert subtitles from one format to the other, I recommend using [Subtitle Edit](https://www.nikse.dk/SubtitleEdit/) (Windows only).
+
+## Parameter Options
 
 The different parameter options are:
 
@@ -35,10 +39,12 @@ The different parameter options are:
 | Turkish    | `tur`          |
 | Vietnamese | `vie`          |
 
+## Language Negation
+
 Additionally, you can use the `!` character with the language codes above to copy everything *but* that language. For example:
 
 ```PowerShell
 # Copy all subtitles except English
-PS > .\FFEncoder.ps1 in.mkv -CRF 17 -Subtitles !eng -o out.mkv
+PS > .\FFEncoder.ps1 'in.mkv' -CRF 17 -Subtitles !eng -o 'out.mkv'
 ```
 
