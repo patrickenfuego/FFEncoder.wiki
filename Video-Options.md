@@ -36,6 +36,52 @@ Scaling parameters support tab expansion if you want to view potential options i
 PS > .\FFEncoder.ps1 input.mkv -CRF 17 -Scale spline36 -Resolution 1080p -o out.mkv
 ```
 
+## Using the `Unsharp` Filter
+
+You can sharpen or blur a video using the `-Unsharp` / `-UnsharpStrength` parameters. These options are especially useful when rescaling a video, as it can introduce some aliasing or unwanted sharpening. `-Unsharp` is required to enable this feature, while `-UnsharpStrength` is optional.
+
+Several presets are available for each parameter to make things easier:
+
+### Options for `-Unsharp`
+
+This parameter controls the search area of the filter, with larger presets covering more area.
+
+- `luma_small`
+- `luma_medium`
+- `luma_large`
+- `chroma_small`
+- `chroma_medium`
+- `chroma_large`
+- `yuv_small`
+- `yuv_medium`
+- `yuv_large`
+- `custom=<custom_filter_string>`
+
+### Options for `-UnsharpStrength`
+
+This parameter controls the strength and type of the filter (blur or sharpen), and is optional. the default value is `sharpen_mild` if unspecified.
+
+- `sharpen_mild`
+- `sharpen_medium`
+- `sharpen_strong`
+- `blur_mild`
+- `blur_medium`
+- `blur_strong`
+
+A basic example:
+
+```PowerShell
+PS > FFEncoder.ps1 'in.mkv' -CRF 18 -Unsharp luma_medium -UnsharpStrength sharpen_mild -o 'out.mkv'
+```
+
+If you don't wish to use a preset, you can pass a custom filter argument, too:
+
+```PowerShell
+PS > FFEncoder.ps1 'in.mkv' -CRF 18 -Unsharp 'custom=lx=13:ly=13:la=2.5' -o 'out.mkv'
+```
+
+If a custom filter string is passed, `-UnsharpStrength` is ignored.
+
 ---
 
 ## Using the Extra Parameter Options
@@ -69,6 +115,7 @@ PS > .\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-vf' = 'crop=w=1920:h=7
 ```PowerShell
 PS > .\FFEncoder.ps1 $InputPath -CRF 18 -EncoderExtra @{ 'max-merge' = 1; 'max-tu-size' = 16 } -o $OutputPath
 ```
+
 Quotes are only required if the parameter name includes special characters, like a `-`.
 
 ---
@@ -77,13 +124,13 @@ Quotes are only required if the parameter name includes special characters, like
 
 Video encoding is a subjective process, and I have my own personal preferences. The following parameters are hardcoded:
 
-- `no-sao` - I really hate the way `sao` looks, so it's disabled along with `selective-sao`. There's a reason it's earned the moniker "smooth all objects", and it makes everything look too waxy in my opinion
 - `no-open-gop` - The UHD BD specification recommends that closed GOPs be used. in general, closed GOPs are preferred for streaming content. x264 uses closed GOPs by default
+- `keyint` / `min-keyint` - These are hardcoded at 192/24 to shorten the GOP lengths, thus improving seeking speeds. It has a trivial effect on bitrate
 
 ### Overriding Parameters
 
 If you dislike my choices, they can be overridden using the `-EncoderExtra` parameter:
 
 ```PowerShell
-PS > .\FFEncoder.ps1 $InputPath -CRF 18 -EncoderExtra @{ sao = 1 } -o $OutputPath
+PS > .\FFEncoder.ps1 $InputPath -CRF 18 -EncoderExtra @{ keyint = 240; 'min-keyint' = 23 } -o $OutputPath
 ```
