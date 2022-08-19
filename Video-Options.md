@@ -4,9 +4,9 @@ FFEncoder supports three options for tuning the **first pass** of a two pass enc
 
 | Arguments     | Affected Parameters                                                                                                                    | Description                                                                                               |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `Default`/`d` | None                                                                                                                                   | Uses the same settings for both passes, and is the slowest option. This is the default setting            |
-| `Fast`/`f`    | `rect=0`<br>`amp=0`<br>`max-merge=1`<br>`fast-intra=1`<br>`fast-intra=1`<br>`early-skip=1`<br>`rd=2`<br>`subme=2`<br>`me=0`<br>`ref=1` | This is essentially equivalent to using the `--no-slow-firstpass` in x265                                 |
-| `Custom`/`c`  | `rect=0`<br>`amp=0`<br>`max-merge=2`<br>`subme=2`                                                                                      | My own custom settings, meant to strike a compromise between the speed of `Fast` and quality of `Default` |
+| `default`/`d` | None                                                                                                                                   | Uses the same settings for both passes, and is the slowest option. This is the default setting            |
+| `fast`/`f`    | `rect=0`<br>`amp=0`<br>`max-merge=1`<br>`fast-intra=1`<br>`fast-intra=1`<br>`early-skip=1`<br>`rd=2`<br>`subme=2`<br>`me=0`<br>`ref=1` | This is essentially equivalent to using the `--no-slow-firstpass` in x265                                 |
+| `custom`/`c`  | `rect=0`<br>`amp=0`<br>`max-merge=2`<br>`subme=2`                                                                                      | My own custom settings, meant to strike a compromise between the speed of `Fast` and quality of `Default` |
 
 ---
 
@@ -92,7 +92,7 @@ You can pass additional arguments not provided by the script to both ffmpeg and 
 
 ### FFMpegExtra
 
-`FFMpegExtra` accepts a generic array that can receive single and multi-valued arguments. For options that receive no argument, i.e. `stats/nostats`, pass it as a single element; otherwise, use a hashtable. For example:
+`FFMpegExtra` accepts a generic array that can receive single and multi-valued arguments. For options that receive no argument, i.e. `stats/nostats`, pass it as a single element; otherwise, use a hashtable with the form `<setting_name = value>`. For example:
 
 ```PowerShell
 #Pass additional arguments to ffmpeg using an array with a hashtable and a single value
@@ -110,27 +110,12 @@ PS > .\FFEncoder.ps1 $InputPath -CRF 18 -FFMpegExtra @{ '-vf' = 'crop=w=1920:h=7
 
 ### EncoderExtra
 
-`EncoderExtra` accepts a hashtable of values as input, in the form of `<key = value>`. For example:
+`EncoderExtra` accepts a hashtable of values as input, in the form of `<setting_name = value>`. For example:
 
 ```PowerShell
-PS > .\FFEncoder.ps1 $InputPath -CRF 18 -EncoderExtra @{ 'max-merge' = 1; 'max-tu-size' = 16 } -o $OutputPath
+PS > .\FFEncoder.ps1 $InputPath -Encoder x265 -CRF 18 -EncoderExtra @{ 'max-merge' = 1; 'max-tu-size' = 16 } `
+>>    -o $OutputPath
 ```
 
-Quotes are only required if the parameter name includes special characters, like a `-`.
+Quoting the key (or setting name) is only required when it includes special characters, like a `-`.
 
----
-
-## Hard-Coded Parameters
-
-Video encoding is a subjective process, and I have my own personal preferences. The following parameters are hardcoded:
-
-- `no-open-gop` - The UHD BD specification recommends that closed GOPs be used. in general, closed GOPs are preferred for streaming content. x264 uses closed GOPs by default
-- `keyint` / `min-keyint` - These are hardcoded at 192/24 to shorten the GOP lengths, thus improving seeking speeds. It has a trivial effect on bitrate
-
-### Overriding Parameters
-
-If you dislike my choices, they can be overridden using the `-EncoderExtra` parameter:
-
-```PowerShell
-PS > .\FFEncoder.ps1 $InputPath -CRF 18 -EncoderExtra @{ keyint = 240; 'min-keyint' = 23 } -o $OutputPath
-```
