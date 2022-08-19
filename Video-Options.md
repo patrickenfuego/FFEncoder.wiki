@@ -40,7 +40,7 @@ PS > .\FFEncoder.ps1 input.mkv -CRF 17 -Scale spline36 -Resolution 1080p -o out.
 
 You can sharpen or blur a video using the `-Unsharp` / `-UnsharpStrength` parameters. These options are especially useful when rescaling a video, as it can introduce some aliasing or unwanted sharpening. `-Unsharp` is required to enable this feature, while `-UnsharpStrength` is optional.
 
-Several presets are available for each parameter to make things easier:
+Several presets are available for each parameter to make things easier, and both support tab expansion.
 
 ### Options for `-Unsharp`
 
@@ -57,7 +57,15 @@ This parameter controls the search area of the filter, with larger presets cover
 - `yuv_large`
 - `custom=<custom_filter_string>`
 
+If you don't wish to use a preset, you can pass a custom filter argument, too:
+
+```PowerShell
+PS > FFEncoder.ps1 'in.mkv' -CRF 18 -Unsharp 'custom=lx=13:ly=13:la=2.5' -o 'out.mkv'
+```
+
 ### Options for `-UnsharpStrength`
+
+> **NOTE**: If a custom filter string is passed to `-Unsharp`, `-UnsharpStrength` is ignored.
 
 This parameter controls the strength and type of the filter (blur or sharpen), and is optional. the default value is `sharpen_mild` if unspecified.
 
@@ -73,14 +81,6 @@ A basic example:
 ```PowerShell
 PS > FFEncoder.ps1 'in.mkv' -CRF 18 -Unsharp luma_medium -UnsharpStrength sharpen_mild -o 'out.mkv'
 ```
-
-If you don't wish to use a preset, you can pass a custom filter argument, too:
-
-```PowerShell
-PS > FFEncoder.ps1 'in.mkv' -CRF 18 -Unsharp 'custom=lx=13:ly=13:la=2.5' -o 'out.mkv'
-```
-
-If a custom filter string is passed, `-UnsharpStrength` is ignored.
 
 ---
 
