@@ -2,8 +2,9 @@ Welcome to the FFEncoder wiki! Here you can find additional information on how t
 
 ### Table of Contents
 
-- [Video Options](https://github.com/patrickenfuego/FFEncoder/wiki/Video-Options)
 - [Audio Options](https://github.com/patrickenfuego/FFEncoder/wiki/Audio-Options)
-- [Subtitle Options](https://github.com/patrickenfuego/FFEncoder/wiki/Subtitle-Options)
+- [Configuration Files](https://github.com/patrickenfuego/FFEncoder/wiki/Configuration-Files)
 - [MKV Tag Generator](https://github.com/patrickenfuego/FFEncoder/wiki/MKV-Tag-Generator)
+- [Subtitle Options](https://github.com/patrickenfuego/FFEncoder/wiki/Subtitle-Options)
 - [VapourSynth](https://github.com/patrickenfuego/FFEncoder/wiki/VapourSynth)
+- [Video Options](https://github.com/patrickenfuego/FFEncoder/wiki/Video-Options)
