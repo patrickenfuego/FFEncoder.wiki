@@ -17,7 +17,7 @@ FFEncoder currently supports the following audio options wih the `-Audio`/`-Audi
 | **AAC_AT**   | `aac_at`         | Variable (VBR) | Converts the primary audio stream to AAC using Apple Core Audio Toolbox (MacOS only). Compatible with the `-AudioBitrate` parameters    |
 | **AC3**      | `ac3`, `dd`      | 640 kb/s       | Dolby Digital. Compatible with the `-AudioBitrate` parameters                                                                           |
 | **E-AC3**    | `eac3`           | 448 kb/s       | Dolby Digital Plus. Compatible with the `-AudioBitrate` parameters                                                                      |
-| **DTS**      | `dts`            | Variable (VBR) | DTS Core audio. **Warning**: ffmpeg's DTS encoder is "experimental". Compatible with the `-AudioBitrate` parameters                     |
+| **DTS**      | `dts`            | Variable (VBR) | DTS Core audio. If the source audio is DTS-HD MA, the core is extracted without re-encoding. **Warning**: ffmpeg's DTS encoder is "experimental". Compatible with the `-AudioBitrate` parameters                     |
 | **FLAC**     | `flac`, `f`      | Variable (VBR) | Converts the primary audio stream to FLAC lossless audio using ffmpeg's native FLAC encoder                                             |
 | **Stream #** | `0-5`            | N/A            | Select an audio stream using its stream identifier in ffmpeg/ffprobe. Not compatible with the `-Stereo` parameters                      |
 | **None**     | `none`, `n`      | N/A            | No audio streams will be added to the output file                                                                                       |
