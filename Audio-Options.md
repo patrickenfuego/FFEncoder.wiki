@@ -22,6 +22,8 @@ FFEncoder currently supports the following audio options wih the `-Audio`/`-Audi
 | **Stream #** | `0-5`            | N/A            | Select an audio stream using its stream identifier in ffmpeg/ffprobe. Not compatible with the `-Stereo` parameters                      |
 | **None**     | `none`, `n`      | N/A            | No audio streams will be added to the output file                                                                                       |
 
+Additional encoding options exist if you have the Dolby Encoding Engine. See below for more info.
+
 ---
 
 ## Using the libfdk_aac Encoder
