@@ -54,7 +54,7 @@ When using any combination of `copy`/`c`/`copyall`/`ca` and `-Stereo`/`-Stereo2`
 
 ## Using the DEE Encoding Options
 
-> **DISCLAIMER:** The script <u>does not</u> provide a copy of the DEE encoder, only the compiled wrapper program. I do not claim to own a copy myself - I've simply added support for those who might have it.
+> **DISCLAIMER:** The script <u>does not</u> provide a copy of the DEE encoder, only the compiled wrapper program.
 
 > **NOTE:** DEE wrapper binaries are only included for **Windows** and **Linux** systems. I have not heard of a macOS version yet, although the Linux binary *might* work for both.
 
@@ -85,6 +85,8 @@ To encode audio with DEE, use the following arguments for either the `Audio` or 
 | Dolby Digital (AC3) 2.0 LtRt / 1.0 Mono        | `dee_ac3`, `dee_dd`                                | 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 576, 640                                                                                                                           |
 | TrueHD                                         | `dee_thd`                                          | N/A (Variable Bitrate)                                                                                                                                                                                 |
 
-When a DEE option is selected, the audio is encoded in a separate thread to improve speed - when both encodes are completed, the script multiplexes the audio back into the primary container for you. If the video encode finishes before the audio, you must add it in yourself manually. Note that if you do not choose a supported bitrate, audio encoding **will fail** - adding verification logic is time consuming, so just reference the table above and all will be well.
+When a DEE option is selected, the audio is encoded in a separate thread to improve speed - when both encodes are completed, the script multiplexes the audio back into the primary container for you. If the video encode finishes before the audio, the script will wait for both to complete before progressing. 
+
+Note that if you do not choose a supported bitrate, audio encoding **will fail** - adding verification logic is time consuming, so just reference the table above and all will be well.
 
 
