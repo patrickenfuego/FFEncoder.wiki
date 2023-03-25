@@ -58,11 +58,11 @@ When using any combination of `copy`/`c`/`copyall`/`ca` and `-Stereo`/`-Stereo2`
 
 > **NOTE:** DEE wrapper binaries are only included for **Windows** and **Linux** systems. I have not heard of a macOS version yet, although the Linux binary *might* work for both.
 
-The DEE Encoder (AKA Dolby Encoding Engine) is an proprietary command-line tool for encoding Dolby audio streams. FFEncoder supports audio encoding with DEE and uses a custom-compiled version of [deew](https://github.com/pcroland/deew) to parse the parameters passed to the script; while the script is written in Python, you do not need Python installed to use the compiled wrapper.
+The DEE Encoder (AKA Dolby Encoding Engine) is an proprietary command-line tool for encoding Dolby audio streams. FFEncoder supports audio encoding with DEE which uses a platform-specific, custom-compiled version of [deew](https://github.com/pcroland/deew) to parse the parameters passed to the script; while the script is written in Python, you do not need Python installed to use the compiled wrapper.
 
 ### Requirements
 
-To use DEE, the following 3 things must be available via PATH:
+To use `deew`, the following 3 things must be available via PATH (the first two are already required by FFEncoder):
 
 - ffmpeg
 - ffprobe
