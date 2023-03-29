@@ -6,7 +6,7 @@ Each time the script runs, the configuration files are parsed and loaded.
 
 ## `encoder.ini`
 
-Here you can specify options for both `x264` and `x265` separately:
+Here you can specify options for both `x264` and `x265` separately. If a default value is set for an available script parameter and that parameter is used, the configuration file setting is overridden:
 
 ```ini
 ; COMMENT
@@ -47,3 +47,20 @@ This file allows you to pass settings to ffmpeg, which is divided into two categ
 ```
 
 As of this writing, the prefix `-` is required for each setting, although I'll make it optional in the future.
+
+## `script.ini`
+
+A long overdue feature which allows you to set default values for the script's various `switch` parameters so you don't have to provide it each time you run the script. If one of these parameters is used, it overrides the configuration file:
+
+```ini
+; Toggle between True and False (no quotes). Any other value is ignored
+
+[Script]
+RemoveFiles=False
+DisableProgress=False
+ExitOnError=False
+SkipHDR10Plus=False
+SkipDolbyVision=False
+GenerateReport=False
+HDR10PlusSkipReorder=False
+```
