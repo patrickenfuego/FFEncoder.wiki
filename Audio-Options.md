@@ -19,7 +19,7 @@ FFEncoder currently supports the following audio options wih the `-Audio`/`-Audi
 | **E-AC3**    | `eac3`           | 448 kb/s       | Dolby Digital Plus. Compatible with the `-AudioBitrate` parameters                                                                      |
 | **DTS**      | `dts`            | Variable (VBR) | DTS Core audio. If the source audio is DTS-HD MA, the core is extracted without re-encoding. **Warning**: ffmpeg's DTS encoder is "experimental". Compatible with the `-AudioBitrate` parameters                     |
 | **FLAC**     | `flac`, `f`      | Variable (VBR) | Converts the primary audio stream to FLAC lossless audio using ffmpeg's native FLAC encoder                                             |
-| **Stream #** | `0-5`            | N/A            | Select an audio stream using its stream identifier in ffmpeg/ffprobe. Not compatible with the `-Stereo` parameters                      |
+| **Stream #** | `0-12`            | N/A            | Select an audio stream using its stream identifier in ffmpeg/ffprobe. Not compatible with the `-Stereo` parameters                      |
 | **None**     | `none`, `n`      | N/A            | No audio streams will be added to the output file                                                                                       |
 
 Additional encoding options exist if you have the Dolby Encoding Engine. See below for more info.
@@ -60,7 +60,67 @@ When using any combination of `copy`/`c`/`copyall`/`ca` and `-Stereo`/`-Stereo2`
 
 > **NOTE:** DEE wrapper binaries are only included for **Windows** and **Linux** systems. I have not heard of a macOS version yet, although the Linux binary *might* work for both.
 
+### Introduction
+
 The DEE Encoder (AKA Dolby Encoding Engine) is an proprietary command-line tool for encoding Dolby audio streams. FFEncoder supports audio encoding with DEE which uses a platform-specific, custom-compiled version of [deew](https://github.com/pcroland/deew) to parse the parameters passed to the script; while the script is written in Python, you do not need Python installed to use the compiled wrapper.
+
+### Configuration
+
+Before the `deew` wrapper will work properly, you first need to set the configuration file path as it is no longer included as a sidecar file by default. Open a PowerShell (or bash) window, navigate to the `/bin/<os>` directory within FFEncoder, and run the following command:
+
+```shell
+# Force regenerate the configuration file
+# Windows
+.\deew.exe -gc
+# Linux
+./deew -gc
+```
+
+This should prompt you for a save path with 2 options:
+
+1. The default location (OS specific)
+2. The directory where the executable is saved
+
+Choose option 2, as this is where FFEncoder will look for the config file. The config file will be generated afterward in the location you chose. The file settings should look like the following:
+
+```toml
+# These are required.
+# If only name is specified, it will look in your system PATH variable, which includes the current directory on Windows.
+# Setup instructions: https://github.com/pcroland/deew#setup-system-path-variable
+# If full path is specified, that will be used.
+ffmpeg_path = 'ffmpeg'
+ffprobe_path = 'ffprobe'
+dee_path = 'dee'
+
+# FFEncoder will set this for you - leave it empty
+temp_path = ''
+
+# THIS MUST BE DISABLED
+logo = 0
+
+# Change this if you want but 50% is a reasonable default
+max_instances = '50%'
+
+# Set these to whatever you want
+[default_bitrates]
+    dd_1_0 = 128
+    dd_2_0 = 256
+    dd_5_1 = 640
+    ddp_1_0 = 128
+    ddp_2_0 = 256
+    ddp_5_1 = 1024
+    ddp_7_1 = 1536
+
+# THESE MUST ALL BE DISABLED
+[summary_sections]
+    deew_info = false
+    binaries = false
+    input_info = false
+    output_info = false
+    other = false
+```
+
+If you don't disable the options marked above, the script will fail as it cannot decode the unicode characters that the `rich` library prints when embedded in a different script.
 
 ### Requirements
 
@@ -91,4 +151,13 @@ When a DEE option is selected, the audio is encoded in a separate thread to impr
 
 Note that if you do not choose a supported bitrate, audio encoding **will fail** - adding verification logic is time consuming, so just reference the table above and all will be well.
 
+### Troubleshooting
 
+If the script is throwing an error when using one of the DEE compatible options, it is most likely due to a rogue configuration file in the default `deew` file path. To verify this, navigate to the `/bin/<os>` directory once more and run the following command:
+
+```shell
+# Print config location and settings
+.\deew.exe -c
+```
+
+If the output prints 2 locations (and the printed settings are not correct), delete the file that is **<u>not</u> saved in the FFEncoder project directory**. This should resolve the problem.
