@@ -17,6 +17,8 @@ open-gop=0
 keyint=192
 min-keyint=24
 me=umh
+; If the -Bframes parameter is used, this is overridden
+bframes=8
 
 [x265]
 open-gop=0
