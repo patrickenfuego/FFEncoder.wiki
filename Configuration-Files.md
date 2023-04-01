@@ -6,6 +6,8 @@ Each time the script runs, the configuration files are parsed and loaded.
 
 > **NOTE**: If you set an option that has a script parameter and that parameter is used, it will <u>**override**</u> the configuration file setting
 
+> **WARNING**: The script <u>**does not**</u> check for proper syntax/casing. If you mistype an option, an error will more than likely occur
+
 ## `encoder.ini`
 
 Here you can specify options for both `x264` and `x265` separately:
