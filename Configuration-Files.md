@@ -1,8 +1,10 @@
 ## Introduction
 
-Two configuration files, `ffmpeg.ini` and `encoder.ini`, can be found in the `/config` directory inside the project root folder. Each file allows you to specify options that aren't available via parameter, which is useful for frequently used settings that are inconvenient to pass every time via `-FFMpegExtra`/`-EncoderExtra` (although I still find these more convenient for less used options). 
+Three configuration files, `ffmpeg.ini`, `encoder.ini`, and `script.ini` can be found in the `/config` directory inside the project root folder. Each file allows you to specify options you use frequently, which is useful for settings that are inconvenient to pass every time via `-FFMpegExtra`/`-EncoderExtra` (although I still find these more convenient for less used options). 
 
 Each time the script runs, the configuration files are parsed and loaded.
+
+> **NOTE**: If you set an option that has a script parameter and that parameter is used, it will **override** the configuration file setting
 
 ## `encoder.ini`
 
@@ -52,7 +54,7 @@ As of this writing, the prefix `-` is required for each setting, although I'll m
 
 ## `script.ini`
 
-A long overdue feature which allows you to set default values for the script's various `switch` parameters so you don't have to provide it each time you run the script. If one of these parameters is used, it overrides the configuration file:
+A long overdue feature which allows you to set default values for the script's various `switch` parameters so you don't have to provide it each time you run the script:
 
 ```ini
 ; Toggle between True and False (no quotes). Any other value is ignored
