@@ -1,14 +1,14 @@
 ## Introduction
 
-Three configuration files, `ffmpeg.ini`, `encoder.ini`, and `script.ini` can be found in the `/config` directory inside the project root folder. Each file allows you to specify options you use frequently, which is useful for settings that are inconvenient to pass every time via `-FFMpegExtra`/`-EncoderExtra` (although I still find these more convenient for less used options). 
+Three configuration files, `ffmpeg.ini`, `encoder.ini`, and `script.ini` can be found in the `/config` directory inside the project root folder. Each file allows you to specify options you use frequently, which is useful for settings that are inconvenient to pass every time via a dedicated parameter or `-FFMpegExtra`/`-EncoderExtra` (although I still find these more convenient for infrequently used settings).
 
 Each time the script runs, the configuration files are parsed and loaded.
 
-> **NOTE**: If you set an option that has a script parameter and that parameter is used, it will **override** the configuration file setting
+> **NOTE**: If you set an option that has a script parameter and that parameter is used, it will <u>**override**</u> the configuration file setting
 
 ## `encoder.ini`
 
-Here you can specify options for both `x264` and `x265` separately. If a default value is set for an available script parameter and that parameter is used, the configuration file setting is overridden:
+Here you can specify options for both `x264` and `x265` separately:
 
 ```ini
 ; COMMENT
@@ -68,3 +68,5 @@ SkipDolbyVision=False
 GenerateReport=False
 HDR10PlusSkipReorder=False
 ```
+
+As an example, I used to hardcode `-GenerateReport` to `$true` because I always wanted a report file created; with the configuration file, that is no longer necessary.
