@@ -14,20 +14,23 @@ The VMAF feature of FFEncoder operates within its own *parameter set*, meaning s
 
 ### Parameters
 
-| Name         | Alias                       | Description                                                     |
-| ------------ | --------------------------- | --------------------------------------------------------------- |
-| `EnableVMAF` | `VMAF`                      | Switch to enable VMAF, SSIM, and PSNR evaluations. **Required** |
-| `Reference`  | `Source`, `InputPath`, `I`  | Reference (source) video to use during comparison               |
-| `Distorted`  | `Encode`, `OutputPath`, `O` | Distorted (encoded) video to use during comparison              |
-| `EnableSSIM` | `SSIM`                      | Add a SSIM evaluation in addition to VMAF                       |
-| `EnablePSNR` | `PSNR`                      | Add a PSNR evaluation in addition to VMAF                       |
-| `LogFormat`  | `LogType`, `VMAFLog`        | Output format of the VMAF log. Default is `json`                |
+| Name               | Alias                       | Description                                                     |
+| ------------------ | --------------------------- | --------------------------------------------------------------- |
+| `EnableVMAF`       | `VMAF`                      | Switch to enable VMAF, SSIM, and PSNR evaluations. **Required** |
+| `Reference`        | `Source`, `InputPath`, `I`  | Reference (source) video to use during comparison               |
+| `Distorted`        | `Encode`, `OutputPath`, `O` | Distorted (encoded) video to use during comparison              |
+| `EnableSSIM`       | `SSIM`                      | Add a SSIM evaluation in addition to VMAF                       |
+| `EnablePSNR`       | `PSNR`                      | Add a PSNR evaluation in addition to VMAF                       |
+| `VMAFResizeKernel` | `VMAFKernel`                | Set the resizing kernel (when applicable). Default is `bicubic` |
+| `LogFormat`        | `LogType`, `VMAFLog`        | Output format of the VMAF log. Default is `json`                |
 
 `-Reference`, `-Source`, `-Distorted`, and `-Encode` are all aliases for `-InputPath` and `-OutputPath`, respectively, and were added specifically for the VMAF feature to make them more relevant and meaningful; however, you can use any combination you wish.
 
 #### Enabling SSIM or PSNR
 
 `libvmaf` provides an interface for calculating SSIM and PSNR, too, so you can perform every assessment in one run!
+
+Scores are calculated using the harmonic mean rather than the default arithmetic mean; basically, the former gives a more accurate overall result by utilizing different weights rather than weighting everything the same (arithmetic mean).
 
 To enable these, simply pass their associated switch parameters, `-SSIM` and `-PSNR`, to the script.
 
