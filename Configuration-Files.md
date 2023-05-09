@@ -33,7 +33,7 @@ sao=0
 
 ## `ffmpeg.ini`
 
-This file allows you to pass settings to ffmpeg, which is divided into two categories: 
+This file allows you to pass settings to ffmpeg, which is divided into two categories:
 
 - `Arguments` - Options that receive an argument, like `-loglevel warning`
 - `NoArguments` - Command switches that receive no argument, like `-shortest`
@@ -52,16 +52,13 @@ This file allows you to pass settings to ffmpeg, which is divided into two categ
 -shortest
 ```
 
-As of this writing, the prefix `-` is required for each setting, although I'll make it optional in the future.
-
 ## `script.ini`
 
-A long overdue feature which allows you to set default values for the script's various `switch` parameters so you don't have to provide it each time you run the script:
+A configuration file which allows you to set default values for the script's various "utility" options. Read the comments carefully as they describe what values are expected.
 
 ```ini
-; Toggle between True and False (no quotes). Any other value is ignored
-
-[Script]
+; Accepts True or False values only
+[SwitchOptions]
 RemoveFiles=False
 DisableProgress=False
 ExitOnError=False
@@ -69,6 +66,27 @@ SkipHDR10Plus=False
 SkipDolbyVision=False
 GenerateReport=False
 HDR10PlusSkipReorder=False
+
+; A None value means the option is unset and will be ignored
+; NoMux & AllowClobber are switch parameters and accept True/False values when set
+; Properties & SkipProperties should be a single value or comma separated list of values when set
+
+[MKVTagGenerator]
+Path=None
+APIKey=None
+Properties=None
+SkipProperties=None
+Title=None
+Year=None
+NoMux=None
+AllowClobber=None
+
+; Reference, Distorted, and EnableVMAF must be set via parameter
+[VMAF]
+EnableSSIM=False
+EnablePSNR=False
+LogFormat=json
+VMAFResizeKernel=bicubic
 ```
 
-As an example, I used to hardcode `-GenerateReport` to `$true` because I always wanted a report file created; with the configuration file, that is no longer necessary.
+As a use example, I used to hardcode `-GenerateReport` to `$true` because I always wanted a report file created; with the configuration file, that is no longer necessary.
